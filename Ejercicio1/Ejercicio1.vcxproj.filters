@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="EntryPoint">
+      <UniqueIdentifier>{04256fe3-0e01-4b7f-808b-2c30947f0909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AwesomeLibrary">
+      <UniqueIdentifier>{d2e35c21-1d49-4b20-85eb-77ba68274112}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application">
+      <UniqueIdentifier>{3113a129-09f1-475b-868b-1c185d3af850}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games">
+      <UniqueIdentifier>{b48622fe-05b5-4ac8-ba60-5656e6dbb1ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Interface">
+      <UniqueIdentifier>{74c549aa-5875-446b-b5ff-7ea871f32cfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\CounterGame">
+      <UniqueIdentifier>{d33ace75-51bf-44bb-8c89-bcc090b2e6ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\TriviaGame">
+      <UniqueIdentifier>{bd061ba6-7a70-49d3-be3a-0756a024dead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\DictionaryGame">
+      <UniqueIdentifier>{d267221f-3b08-46fc-a0cf-472ba734fb90}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\EntryPoint.cpp">
+      <Filter>EntryPoint</Filter>
+    </ClCompile>
+    <ClCompile Include="src\AwesomeLibrary.cpp">
+      <Filter>AwesomeLibrary</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Application.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IGame.cpp">
+      <Filter>Games\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="src\CounterGame.cpp">
+      <Filter>Games\CounterGame</Filter>
+    </ClCompile>
+    <ClCompile Include="src\TriviaGame.cpp">
+      <Filter>Games\TriviaGame</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DictionaryGame.cpp">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\EntryPoint.h">
+      <Filter>EntryPoint</Filter>
+    </ClInclude>
+    <ClInclude Include="src\AwesomeLibrary.h">
+      <Filter>AwesomeLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Application.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IGame.h">
+      <Filter>Games\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="src\CounterGame.h">
+      <Filter>Games\CounterGame</Filter>
+    </ClInclude>
+    <ClInclude Include="src\TriviaGame.h">
+      <Filter>Games\TriviaGame</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DictionaryGame.h">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
