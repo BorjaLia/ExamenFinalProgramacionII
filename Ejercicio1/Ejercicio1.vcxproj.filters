@@ -48,6 +48,9 @@
     <ClCompile Include="src\DictionaryGame.cpp">
       <Filter>Games\DictionaryGame</Filter>
     </ClCompile>
+    <ClCompile Include="src\NumberSequencer.cpp">
+      <Filter>Games\CounterGame</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\EntryPoint.h">
@@ -70,6 +73,9 @@
     </ClInclude>
     <ClInclude Include="src\DictionaryGame.h">
       <Filter>Games\DictionaryGame</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NumberSequencer.h">
+      <Filter>Games\CounterGame</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

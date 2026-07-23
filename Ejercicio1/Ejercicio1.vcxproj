@@ -25,6 +25,7 @@
     <ClInclude Include="src\DictionaryGame.h" />
     <ClInclude Include="src\EntryPoint.h" />
     <ClInclude Include="src\IGame.h" />
+    <ClInclude Include="src\NumberSequencer.h" />
     <ClInclude Include="src\TriviaGame.h" />
   </ItemGroup>
   <ItemGroup>
@@ -34,6 +35,7 @@
     <ClCompile Include="src\DictionaryGame.cpp" />
     <ClCompile Include="src\EntryPoint.cpp" />
     <ClCompile Include="src\IGame.cpp" />
+    <ClCompile Include="src\NumberSequencer.cpp" />
     <ClCompile Include="src\TriviaGame.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -120,6 +122,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -134,6 +137,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
