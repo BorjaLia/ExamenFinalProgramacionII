@@ -22,6 +22,7 @@
     <ClInclude Include="src\Application.h" />
     <ClInclude Include="src\AwesomeLibrary.h" />
     <ClInclude Include="src\CounterGame.h" />
+    <ClInclude Include="src\DevMode.h" />
     <ClInclude Include="src\DictionaryGame.h" />
     <ClInclude Include="src\EntryPoint.h" />
     <ClInclude Include="src\IGame.h" />
@@ -35,7 +36,7 @@
     <ClCompile Include="src\DictionaryGame.cpp" />
     <ClCompile Include="src\EntryPoint.cpp" />
     <ClCompile Include="src\IGame.cpp" />
-    <ClCompile Include="src\NumberSequencer.cpp" />
+    <ClCompile Include="src\NumberSequencer.tpp" />
     <ClCompile Include="src\TriviaGame.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

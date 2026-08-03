@@ -26,15 +26,19 @@ private:
 
 	void SetDifficulty(Difficulty newDifficulty);
 
-	bool isRunning = true;
+	bool PlayerSetup();
+
+	void PlayRound();
+
+	void ShowScore();
 
 	Difficulty difficulty = Difficulty::EASY;
 
 	int points = 0;
 
-	int levels = 5;
+	int rounds = 5;
 
-	int timePerNumber = 150; // miliseconds
+	int timePerNumber = 500; // miliseconds
 
-	INumberSequencer* numberSequence;
+	INumberSequencer* numberSequence = nullptr;
 };

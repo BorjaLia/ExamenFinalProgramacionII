@@ -1,10 +1,13 @@
 #include "CounterGame.h"
 
+#include "DevMode.h"
 #include "AwesomeLibrary.h"
+
+#include <string>
 
 static const int LEFT_BORDER_SPACE = 3;
 
-static const int H_FRAME_SIZE = 25;
+static const int H_FRAME_SIZE = 28;
 static const int V_FRAME_SIZE = 10;
 
 CounterGame::CounterGame()
@@ -23,16 +26,21 @@ void CounterGame::Initialize()
 
 void CounterGame::Run()
 {
-	while (isRunning)
+	while (!PlayerSetup());
+
+	for (int i = 0; i < rounds; i++)
 	{
-		miliSleep(3500);
-		isRunning = false;
+		PlayRound();
+		numberSequence->Reset();
 	}
+
+	ShowScore();
 }
 
 void CounterGame::Shutdown()
 {
 	if (numberSequence != nullptr) delete numberSequence;
+	numberSequence = nullptr;
 }
 
 void CounterGame::DrawGameBorder()
@@ -64,4 +72,103 @@ void CounterGame::SetDifficulty(Difficulty newDifficulty)
 	default:
 		break;
 	}
+}
+
+bool CounterGame::PlayerSetup()
+{
+	goToCoordinates(LEFT_BORDER_SPACE, 5);
+	std::cout << "Choose difficulty:";
+
+	goToCoordinates(LEFT_BORDER_SPACE, 6);
+	std::cout << "1. Easy";
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "2. Hard";
+
+	int input = _getch();
+
+	input -= static_cast<int>('0');
+
+	if (input == 1 || input == 2)
+	{
+		DrawGameBorder();
+
+		goToCoordinates(LEFT_BORDER_SPACE, 5);
+		std::cout << "Keep count!:";
+
+		SetDifficulty(static_cast<Difficulty>(input - 1));
+
+		return true;
+	}
+
+	if (input == 8) dev::devMode = false;
+	if (input == 9) dev::devMode = true;
+
+	return false;
+}
+
+void CounterGame::PlayRound()
+{
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "GetReady!    ";
+
+	miliSleep(timePerNumber);
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "           ";
+
+	int temp = 0;
+
+	while (numberSequence->GetCurrentLength() < numberSequence->GetMaxLength())
+	{
+		double currentNum = numberSequence->GetNextNumberAsDouble();
+
+		goToCoordinates(LEFT_BORDER_SPACE, 7);
+		std::cout << "           ";
+		goToCoordinates(LEFT_BORDER_SPACE, 7);
+		miliSleep(25);
+		std::cout << ((currentNum > 0) ? "+" : "") << currentNum;
+		miliSleep(timePerNumber);
+
+		if (dev::devMode)
+		{
+			temp++;
+			goToCoordinates(LEFT_BORDER_SPACE, 12 + temp);
+			std::cout << ((currentNum > 0) ? "+" : "") << currentNum << "\t:\t" << numberSequence->GetResultAsDouble();
+		}
+	}
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "           ";
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "What did it add up to?";
+	goToCoordinates(LEFT_BORDER_SPACE, 8);
+	std::cout << "I counted: ";
+
+	std::string input;
+
+	std::cin >> input;
+
+	if (std::stod(input) == numberSequence->GetResultAsDouble()) points++;
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "Next Round!           ";
+	goToCoordinates(LEFT_BORDER_SPACE, 8);
+	std::cout << "                  ";
+	miliSleep(timePerNumber);
+}
+
+void CounterGame::ShowScore()
+{
+	DrawGameBorder();
+
+	goToCoordinates(LEFT_BORDER_SPACE, 7);
+	std::cout << "Result:";
+	goToCoordinates(LEFT_BORDER_SPACE, 8);
+	std::cout << points << "/" << rounds;
+
+	goToCoordinates(LEFT_BORDER_SPACE, 10);
+	std::cout << "Any key to exit";
+	_getch();
 }

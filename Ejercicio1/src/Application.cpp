@@ -108,7 +108,7 @@ void Application::ResetMenu()
 	goToCoordinates(LEFT_BORDER_SPACE, BOTTOM_BORDER_LIMIT + 1);
 	std::cout << "Up & Down arrows to select";
 	goToCoordinates(LEFT_BORDER_SPACE, BOTTOM_BORDER_LIMIT + 2);
-	std::cout << "Enter To confirm";
+	std::cout << "Enter to confirm";
 
 }
 
