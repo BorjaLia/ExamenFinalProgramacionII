@@ -87,6 +87,9 @@ bool CounterGame::PlayerSetup()
 
 	int input = _getch();
 
+	if (static_cast<char>(input) == 'z') dev::devMode = false;
+	if (static_cast<char>(input) == 'x') dev::devMode = true;
+
 	input -= static_cast<int>('0');
 
 	if (input == 1 || input == 2)
@@ -100,9 +103,6 @@ bool CounterGame::PlayerSetup()
 
 		return true;
 	}
-
-	if (input == 8) dev::devMode = false;
-	if (input == 9) dev::devMode = true;
 
 	return false;
 }
@@ -170,5 +170,5 @@ void CounterGame::ShowScore()
 
 	goToCoordinates(LEFT_BORDER_SPACE, 10);
 	std::cout << "Any key to exit";
-	_getch();
+	getKey();
 }

@@ -27,7 +27,9 @@
     <ClInclude Include="src\EntryPoint.h" />
     <ClInclude Include="src\IGame.h" />
     <ClInclude Include="src\NumberSequencer.h" />
+    <ClInclude Include="src\Themes.h" />
     <ClInclude Include="src\TriviaGame.h" />
+    <ClInclude Include="src\TriviaQuestion.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Application.cpp" />
@@ -37,7 +39,9 @@
     <ClCompile Include="src\EntryPoint.cpp" />
     <ClCompile Include="src\IGame.cpp" />
     <ClCompile Include="src\NumberSequencer.tpp" />
+    <ClCompile Include="src\Themes.cpp" />
     <ClCompile Include="src\TriviaGame.cpp" />
+    <ClCompile Include="src\TriviaQuestion.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

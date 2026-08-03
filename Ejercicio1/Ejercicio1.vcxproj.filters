@@ -51,6 +51,12 @@
     <ClCompile Include="src\NumberSequencer.tpp">
       <Filter>Games\CounterGame</Filter>
     </ClCompile>
+    <ClCompile Include="src\TriviaQuestion.cpp">
+      <Filter>Games\TriviaGame</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Themes.cpp">
+      <Filter>Games\TriviaGame</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\EntryPoint.h">
@@ -79,6 +85,12 @@
     </ClInclude>
     <ClInclude Include="src\DevMode.h">
       <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="src\TriviaQuestion.h">
+      <Filter>Games\TriviaGame</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Themes.h">
+      <Filter>Games\TriviaGame</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

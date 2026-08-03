@@ -114,8 +114,6 @@ void Application::ResetMenu()
 
 void Application::DrawMenu()
 {
-
-
 	if (menuOptionsNames.size() != static_cast<int>(MenuOptions::AMOUNT)) std::cerr << "Names and options dont align!";
 
 	for (int i = 0; i < static_cast<int>(MenuOptions::AMOUNT); i++)
