@@ -19,7 +19,7 @@ public:
     
 private:
 
-    void FetchDataAsync(bool& isWaiting, const utility::string_t& langCode);
+    void FetchDataAsync(bool& isWaiting, const utility::string_t& langCode, int retryCount = 0);
     
     std::string word = "";
     std::string definition = "";

@@ -20,11 +20,18 @@ WordDefinition::WordDefinition()
 void WordDefinition::Randomize(bool& isWaiting, const std::string& langCode)
 {
 	isWaiting = true;
-	FetchDataAsync(isWaiting, conversions::to_string_t(langCode));
+	FetchDataAsync(isWaiting, conversions::to_string_t(langCode),0);
 }
 
-void WordDefinition::FetchDataAsync(bool& isWaiting, const utility::string_t& langCode)
+void WordDefinition::FetchDataAsync(bool& isWaiting, const utility::string_t& langCode, int retryCount)
 {
+    if (retryCount > 10) {
+        this->word = "error";
+        this->definition = (langCode == U("es")) ? "Demasiados intentos fallidos (API sobrecargada)." : "Too many failed attempts (API rate limited).";
+        isWaiting = false;
+        return;
+    }
+
     auto wordClient = std::make_shared<http_client>(RANDOM_WORD_API_BASE);
     
     string_t randomWordEndpoint = U("word?lang=") + langCode;
@@ -40,7 +47,7 @@ void WordDefinition::FetchDataAsync(bool& isWaiting, const utility::string_t& la
     .then([=, &isWaiting](json::value jsonWord) {
         
         if (jsonWord.is_null() || jsonWord.size() == 0) {
-            FetchDataAsync(isWaiting, langCode);
+            FetchDataAsync(isWaiting, langCode,retryCount + 1);
             return;
         }
 
@@ -55,7 +62,7 @@ void WordDefinition::FetchDataAsync(bool& isWaiting, const utility::string_t& la
         .then([=, &isWaiting](http_response dictResponse) {
             
             if (dictResponse.status_code() != status_codes::OK) {
-                FetchDataAsync(isWaiting, langCode);
+                FetchDataAsync(isWaiting, langCode, retryCount + 1);
                 return;
             }
                 
@@ -69,7 +76,7 @@ void WordDefinition::FetchDataAsync(bool& isWaiting, const utility::string_t& la
                     isWaiting = false; 
                 } 
                 catch (...) {
-                    FetchDataAsync(isWaiting, langCode); 
+                    FetchDataAsync(isWaiting, langCode, retryCount + 1);
                 }
             });
         });
