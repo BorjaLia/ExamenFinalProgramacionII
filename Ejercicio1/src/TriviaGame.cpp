@@ -11,7 +11,7 @@
 
 static const int LEFT_BORDER_SPACE = 3;
 
-static const int H_FRAME_SIZE = 28;
+static const int H_FRAME_SIZE = 80;
 static const int V_FRAME_SIZE = 16;
 
 TriviaGame::TriviaGame()
