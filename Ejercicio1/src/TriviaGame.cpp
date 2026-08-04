@@ -169,7 +169,6 @@ void TriviaGame::PlayRound()
         std::cout << (i + 1) << ". " << options[i];
     }
 
-
     int input = 0;
     do
     {

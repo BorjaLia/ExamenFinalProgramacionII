@@ -8,6 +8,8 @@ enum class Themes
 	SCIENCE = 0,
 	HISTORY,
 	CULTURE,
+	GEOGRAPHY,
+	GAMING,
 	AMOUNT
 };
 namespace theme
@@ -15,7 +17,9 @@ namespace theme
 	static std::vector<std::string> themeNames = {
 	"Science",
 	"History",
-	"Culture"
+	"Culture",
+	"Geography",
+	"Gaming"
 	};
 }
 
