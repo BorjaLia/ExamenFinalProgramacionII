@@ -12,6 +12,7 @@ enum class Themes
 	GAMING,
 	AMOUNT
 };
+
 namespace theme
 {
 	static std::vector<std::string> themeNames = {

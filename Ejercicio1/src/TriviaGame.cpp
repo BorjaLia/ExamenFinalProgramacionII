@@ -55,6 +55,7 @@ void TriviaGame::DrawGameBorder()
     clearScreen();
 
     drawFrame(1, 1, H_FRAME_SIZE, V_FRAME_SIZE);
+    DevMode::SetBorder();
 
     goToCoordinates(LEFT_BORDER_SPACE, 3);
     std::cout << "Game: trivia";
@@ -80,8 +81,8 @@ bool TriviaGame::PlayerSetup()
 
     int input = _getch();
 
-    if(static_cast<char>(input) == 'z') dev::devMode = false;
-    if(static_cast<char>(input) == 'x') dev::devMode = true;
+    if (static_cast<char>(input) == 'z') DevMode::SetMode(false);
+    if (static_cast<char>(input) == 'x') DevMode::SetMode(true);
 
     input -= static_cast<int>('0');
 
@@ -186,19 +187,21 @@ void TriviaGame::PlayRound()
     goToCoordinates(LEFT_BORDER_SPACE, 10 + options.size());
     if (options[input - 1] == currentQ.GetCorrectAnswer())
     {
+        setForegroundColor(Color::GREEN);
         std::cout << "Correct!";
+        setForegroundColor(Color::WHITE);
         points++;
     }
     else
     {
+        setForegroundColor(Color::RED);
         std::cout << "Wrong!";
+        setForegroundColor(Color::WHITE);
     }
 
     goToCoordinates(LEFT_BORDER_SPACE, V_FRAME_SIZE + 1);
     std::cout << "Any key to go next";
     getKey();
-    goToCoordinates(LEFT_BORDER_SPACE, V_FRAME_SIZE + 1);
-    std::cout << "                    ";
 }
 
 void TriviaGame::ShowScore()

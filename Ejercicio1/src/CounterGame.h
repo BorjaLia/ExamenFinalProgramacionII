@@ -38,7 +38,7 @@ private:
 
 	int rounds = 5;
 
-	int timePerNumber = 500; // miliseconds
+	int timePerNumber = 750; // miliseconds
 
 	INumberSequencer* numberSequence = nullptr;
 };

@@ -48,6 +48,7 @@ void CounterGame::DrawGameBorder()
 	clearScreen();
 
 	drawFrame(1, 1, H_FRAME_SIZE, V_FRAME_SIZE);
+	DevMode::SetBorder();
 
 	goToCoordinates(LEFT_BORDER_SPACE, 3);
 	std::cout << "Game: Counter";
@@ -87,8 +88,8 @@ bool CounterGame::PlayerSetup()
 
 	int input = _getch();
 
-	if (static_cast<char>(input) == 'z') dev::devMode = false;
-	if (static_cast<char>(input) == 'x') dev::devMode = true;
+	if (static_cast<char>(input) == 'z') DevMode::SetMode(false);
+	if (static_cast<char>(input) == 'x') DevMode::SetMode(true);
 
 	input -= static_cast<int>('0');
 
@@ -130,7 +131,7 @@ void CounterGame::PlayRound()
 		std::cout << ((currentNum > 0) ? "+" : "") << currentNum;
 		miliSleep(timePerNumber);
 
-		if (dev::devMode)
+		if (DevMode::IsDevMode())
 		{
 			temp++;
 			goToCoordinates(LEFT_BORDER_SPACE, 12 + temp);

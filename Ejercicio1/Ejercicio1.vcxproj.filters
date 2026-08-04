@@ -57,6 +57,15 @@
     <ClCompile Include="src\Themes.cpp">
       <Filter>Games\TriviaGame</Filter>
     </ClCompile>
+    <ClCompile Include="src\Languages.cpp">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClCompile>
+    <ClCompile Include="src\WordDefinition.cpp">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DevMode.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\EntryPoint.h">
@@ -92,5 +101,14 @@
     <ClInclude Include="src\Themes.h">
       <Filter>Games\TriviaGame</Filter>
     </ClInclude>
+    <ClInclude Include="src\Languages.h">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClInclude>
+    <ClInclude Include="src\WordDefinition.h">
+      <Filter>Games\DictionaryGame</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>
