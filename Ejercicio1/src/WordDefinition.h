@@ -1,9 +1,8 @@
 #pragma once
 
-#include <string>
-
 #include <cpprest/http_client.h>
-#include <cpprest/json.h>
+
+#include <string>
 
 class WordDefinition
 {
